@@ -428,7 +428,10 @@ async function flush(){if(saving){pend=true;return;}saving=true;const P=packAll(
   try{if(js!==lastS){await dbS.set(P.s);lastS=js;}if(jp!==lastP){await dbP.set(P.p);lastP=jp;}}catch(e){toast("進み具合を保存できませんでした（"+(e&&(e.message||e.code)||"エラー")+"）");}
   saving=false;if(pend){pend=false;flush();}}
 addEventListener("pagehide",()=>{exStop();if(dbP)flush();});document.addEventListener("visibilitychange",()=>{if(document.hidden){exStop();if(dbP)flush();}else if(view==="examq"&&S.mx&&!S.mx._t)render();});
-function rec(id,ok){const s=S.st[id]||{c:0,w:0};ok?s.c++:s.w++;s.l=ok?1:0;S.st[id]=s;save();}
+function rec(id,ok){const s=S.st[id]||{c:0,w:0};ok?s.c++:s.w++;s.l=ok?1:0;S.st[id]=s;save();rvBadge();}
+/* 復習リストの件数（最後の答えが不正解の問題＝復習リストと同じ判定）を「復習」タブのバッジに出す */
+const rvIds=()=>QS.filter(q=>stOf(q.id).l===0);
+function rvBadge(){const n=rvIds().length,b=$("#rvb");if(b){b.hidden=!n;b.textContent=n>99?"99+":n;b.setAttribute("aria-label","復習リスト "+n+"件");}}
 const stOf=id=>S.st[id]||{};
 /* ---------- nav ---------- */
 let view="course",arg=null,stack=[];
@@ -472,7 +475,7 @@ function render(){exStop();document.body.classList.toggle("incls",view==="class"
   const tab=view==="play"?(arg.tab||"review"):view==="tool"&&(arg.t==="cli"||arg.t==="lab")?"side":TABOF[view];
   document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
   backB.hidden=!stack.length;
-  const done=QS.filter(q=>stOf(q.id).l).length;pill.textContent=QS.length?`正解済み ${done}/${QS.length}`:"";const rvn=QS.filter(q=>stOf(q.id).l===0).length,rvb=$("#rvb");if(rvb){rvb.hidden=!rvn;rvb.textContent=rvn>99?"99+":rvn;}
+  const done=QS.filter(q=>stOf(q.id).l).length;pill.textContent=QS.length?`正解済み ${done}/${QS.length}`:"";rvBadge();
   ({exam:vExam,examq:vExamQ,exres:vExRes,one:vOne,book:vBook,class:vClass,course:vCourse,line:vLine,lesson:vLesson,gloss:vGloss,side:vSide,play:vPlay,tools:vTools,tool:vTool,guide:vGuide,review:vReview}[view]||vOne)();
 }
 /* ---------- progress helpers ---------- */
@@ -911,7 +914,7 @@ function exRow(id,ok){const q=QM[id],p=QP[id];return`<div class="card exrow${ok?
 /* ---------- REVIEW ---------- */
 function vReview(){
   ttl.textContent="復習";
-  const wrong=QS.filter(q=>stOf(q.id).l===0),todo=QS.filter(q=>!S.st[q.id]);
+  const wrong=rvIds(),todo=QS.filter(q=>!S.st[q.id]);
   const won=QS.filter(q=>{const t=stOf(q.id);return t.w>0&&t.l===1;}).length;
   /* 復習リスト：間違えたあと、まだ正解し直していない問題（最後の答えが不正解）。間違えた回数の多い順 */
   const rl=wrong.slice().sort((a,b)=>(stOf(b.id).w||0)-(stOf(a.id).w||0)||(QCP[a.id]?QCP[a.id].n:99)-(QCP[b.id]?QCP[b.id].n:99));

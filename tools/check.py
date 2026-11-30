@@ -58,6 +58,10 @@ P38-08 P40-17 P42-13 P40-18 P44-15 P36-27 P27-08 P28-10 P45-12 P31-21 P48-25 P48
 for q in (x for x in d if x.get("r") == "Q"):
     if q.get("lv") == 2 and q["id"] not in LV2_OK and not q.get("x") and not q.get("fig") and not SCENE.search(q.get("t", "")):
         warn.append(f"{q['id']}: 本番レベル（lv 2）なのに、図も場面の手がかりもない（lv 1 にするか、場面のある問題文にする）")
+# 覚え方 m は15〜30字（INSTRUCTIONS.md）
+for q in (x for x in d if x.get("r") == "Q"):
+    if q.get("m") and not 15 <= len(q["m"]) <= 30:
+        warn.append(f"{q['id']}: 覚え方（m）が {len(q['m'])}字（15〜30字にする）")
 if warn:
     print(f"警告 {len(warn)}件（build は止めない）：\n" + "\n".join("  " + w for w in warn))
 print("\n".join(ng) or "問題なし"); sys.exit(1 if ng else 0)
