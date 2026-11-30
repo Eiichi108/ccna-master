@@ -6,7 +6,7 @@
  "form": "トラブル解決",
  "need": [53],
  "goal": ["OSPFを設定できる", "ルーターIDの決まり方がわかる", "コストを変えられる"],
- "terms": ["router ospf", "network", "ワイルドカードマスク", "passive-interface", "ルーターID", "show ip ospf neighbor"],
+ "terms": ["router ospf", "ワイルドカードマスク", "passive-interface", "ルーターID", "show ip ospf neighbor"],
  "pages": [
   {
    "t": "3台のルーターに、OSPFを入れる",

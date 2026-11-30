@@ -6,7 +6,7 @@
  "form": "トラブル解決",
  "need": [72],
  "goal": ["拡張ACLを書ける", "名前付きACLで直せる", "置く場所と vty の守り方がわかる"],
- "terms": ["拡張ACL", "名前付きACL", "eq", "access-class"],
+ "terms": ["拡張ACL", "名前付きACL", "access-class"],
  "pages": [
   {
    "t": "Webは通したいが、Telnetは止めたい",

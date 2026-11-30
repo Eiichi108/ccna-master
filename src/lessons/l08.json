@@ -6,7 +6,7 @@
  "form": "トラブル解決",
  "need": [4],
  "goal": ["CLIとプロンプトがわかる", "モードの進み方がわかる", "設定の保存のしかたがわかる"],
- "terms": ["CLI", "プロンプト", "モード", "running-config", "startup-config"],
+ "terms": ["CLI", "プロンプト", "running-config", "startup-config"],
  "pages": [
   {
    "t": "画面にボタンがない機械",

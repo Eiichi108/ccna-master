@@ -6,7 +6,7 @@
  "form": "対決",
  "need": [30],
  "goal": ["VMとコンテナの違いがわかる", "VRFがわかる", "IaaS・PaaS・SaaSがわかる"],
- "terms": ["VM", "ハイパーバイザー", "コンテナ", "VRF", "IaaS・PaaS・SaaS"],
+ "terms": ["VM", "ハイパーバイザー", "コンテナ", "VRF", "IaaS", "PaaS", "SaaS"],
  "pages": [
   {
    "t": "サーバー10台を、1台に",

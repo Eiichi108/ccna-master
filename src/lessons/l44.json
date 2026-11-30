@@ -6,7 +6,7 @@
  "form": "対決",
  "need": [43],
  "goal": ["APのモードを使い分けられる", "FlexConnectの使いどころがわかる", "APをつなぐポートの設定がわかる"],
- "terms": ["Local", "FlexConnect", "Bridge", "Monitor", "Sniffer"],
+ "terms": ["FlexConnect", "Bridge", "Monitor", "Sniffer"],
  "pages": [
   {
    "t": "遠い支店では、本社のWLCが頼り？",
