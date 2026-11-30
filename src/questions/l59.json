@@ -171,7 +171,7 @@
   "tag": "NAT",
   "lv": 2,
   "page": 5,
-  "t": "PATの設定を、作業する順に並べてください。",
+  "t": "R1でPATを設定します。社内側は Gi0/0（192.168.10.0/24）、インターネット側は Gi0/1（203.0.113.2）です。設定から確認までを、作業する順に並べてください。",
   "o": ["内部・外部のインターフェースに ip nat inside と ip nat outside を設定する", "変換する送信元をACLで決める", "ip nat inside source list … overload で変換を有効にする", "show ip nat translations で変換を確かめる"],
   "e": "最初に<b>内部と外部のインターフェース</b>を決め、次に変換する送信元をACLで決めて、<b>ip nat inside source</b> で変換を有効にします。最後に変換表で確かめます。",
   "m": "inside/outside → ACL → 変換 → 確認"

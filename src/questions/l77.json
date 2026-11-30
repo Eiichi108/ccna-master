@@ -92,7 +92,7 @@
   "id": "P47-13",
   "k": "one",
   "tag": "SDN",
-  "lv": 2,
+  "lv": 1,
   "page": 5,
   "t": "Cisco SD-Accessで、コントローラーとして使われる製品はどれですか。",
   "o": ["Catalyst Center", "Meraki ダッシュボード", "ISE だけ", "Ansible"],

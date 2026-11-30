@@ -51,7 +51,7 @@
   "id": "P22-05",
   "k": "one",
   "tag": "管理",
-  "lv": 2,
+  "lv": 1,
   "t": "スイッチのWeb管理画面を、暗号化された通信でだけ使えるようにしたいと考えています。正しい設定はどれですか。",
   "o": ["ip http secure-server を有効にし、no ip http server を設定する", "transport input telnet を設定する", "ip http server と ip http secure-server の両方を無効にする", "ip http server を有効にし、no ip http secure-server を設定する"],
   "a": 0,
