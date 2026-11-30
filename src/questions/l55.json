@@ -125,7 +125,7 @@
   "t": "図を参照してください。State の欄が「FULL/ -」になっている理由として正しいものはどれですか。",
   "o": ["相手がDROTHERで、2-Wayのまま止まっているから", "MTUが一致せず、データベースの交換が終わっていないから", "ネットワークタイプが point-to-point で、DR/BDRを選んでいないから", "ネイバーがダウンしているから"],
   "a": 2,
-  "e": "point-to-point では<b>DR/BDRを選ばない</b>ので、役割の部分がハイフンになります。FULL はデータベースの交換が終わって同期した状態です。",
+  "e": "point-to-point では<b>DR/BDRを選ばない</b>ので、役割の部分がハイフンになります。FULL はデータベースの交換が終わった状態なので、2WAYのままやMTUで止まっている、ダウンしているわけではありません。",
   "m": "FULL/ - ＝point-to-point（DRなし）",
   "page": 2,
   "x": "R2# show ip ospf neighbor\nNeighbor ID  Pri State     Dead Time Address     Interface\n10.0.0.3     0   FULL/  -  00:00:36  172.16.9.2  Gi0/2",

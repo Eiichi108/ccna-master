@@ -73,7 +73,7 @@
   "t": "図を参照してください。会議室のポートFa0/7が使えなくなりました。このポートを復旧させる正しい手順はどれですか。",
   "o": ["許可していない機器を外してから、インターフェースで shutdown、no shutdown を実行する", "機器はそのままで、no switchport port-security violation を入力する", "何も設定せずに待てば、表示が消えて自動で復旧する", "スイッチの running-config をすべて消去して再起動する"],
   "a": 0,
-  "e": "Secure-shutdown は違反で<b>err-disable</b>になった状態です。原因の機器を外してから<b>shutdown → no shutdown</b>で復旧します（errdisable recovery を設定していれば自動復旧も可能です）。",
+  "e": "Secure-shutdown は違反で<b>err-disable</b>になった状態なので、原因の機器を外してから<b>shutdown → no shutdown</b>で復旧します。違反モードを消しても止まったポートは戻らず、自動で戻るのは errdisable recovery を設定したときだけで、全部消して再起動する必要はありません。",
   "m": "原因を外して shutdown→no shutdown",
   "page": 3,
   "x": "SW1#show port-security interface fastethernet0/7\nPort Security              : Enabled\nPort Status                : Secure-shutdown\nViolation Mode             : Shutdown\nMaximum MAC Addresses      : 1\nTotal MAC Addresses        : 1\nSticky MAC Addresses       : 1\nLast Source Address:Vlan   : 00a1.b2c3.d4e5:20\nSecurity Violation Count   : 1",

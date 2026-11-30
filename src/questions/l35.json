@@ -34,7 +34,7 @@
   "t": "L3スイッチに interface vlan 100（192.168.100.1/24）と interface vlan 200（192.168.200.1/24）を作り、どちらもup/upになっています。しかし、VLAN 100とVLAN 200のPCは互いに通信できません。足りない設定はどれですか。",
   "o": ["switchport mode trunk", "encapsulation dot1Q 100", "ip routing", "ip default-gateway 192.168.100.1"],
   "a": 2,
-  "e": "L3スイッチでVLAN間ルーティングを行うには、SVIにIPアドレスを付けたうえで<b>ip routing</b>でルーティングを有効にします。",
+  "e": "L3スイッチでVLAN間ルーティングを行うには、SVIにIPアドレスを付けたうえで<b>ip routing</b>でルーティングを有効にします。トランクや encapsulation dot1Q はルーターオンアスティックの設定で、ip default-gateway はL2スイッチ用です。",
   "m": "SVIのIP＋ip routingでVLAN間ルーティング",
   "page": 7
  },

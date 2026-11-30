@@ -19,7 +19,7 @@
   "t": "図を参照してください。WLCのWLAN設定画面の一部です。この画面で有効にしている機能の説明として正しいものはどれですか。",
   "o": ["端末のMACアドレスを登録し、登録された端末だけを接続させる", "両方の周波数に対応した端末を、空いている5GHzへ誘導する", "APを乗り換える前に、対応する端末を次のAPと認証しておき、ローミングを速くする", "ログイン用のWebページを表示し、認証までDHCPとDNSだけを通す"],
   "a": 2,
-  "e": "<b>Fast Transition（802.11r）</b>は、端末がAPを乗り換える前に次のAPとの認証を済ませておき、<b>ローミングを速くする</b>仕組みです。",
+  "e": "<b>Fast Transition（802.11r）</b>は、APを乗り換える前に次のAPとの認証を済ませて<b>ローミングを速くする</b>しくみです。MACアドレスの登録はMACフィルタリング、5GHzへの誘導はバンドセレクト、ログイン用のWebページはWeb認証の機能です。",
   "m": "FT（802.11r）＝ローミングを速くする",
   "page": 4,
   "x": "WLANs > Edit 'FACTORY-RF'\n  General | Security | QoS | Advanced\n  Layer 2 | Layer 3 | AAA Servers\n\n  Layer 2 Security        WPA+WPA2\n  Fast Transition         [ Adaptive  v ]\n  Over the DS             [x]\n  Reassociation Timeout   20\n\n  Authentication Key Management\n    802.1X      [x] Enable\n    FT 802.1X   [x] Enable",

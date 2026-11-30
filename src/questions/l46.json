@@ -145,7 +145,7 @@
   "t": "図を参照してください。このWLANのLayer 2セキュリティの説明として正しいものはどれですか。",
   "o": ["暗号化を行わず、誰でも接続できるオープンなWLANである", "GCMP（Galois/Counter Mode Protocol）による強い暗号化と、安全なハッシュを使うPSK（PSK-SHA2）を使う", "802.1Xで1人ずつ認証し、暗号化にはTKIPを使う", "ログイン用のWebページで認証し、暗号化にはWEPを使う"],
   "a": 1,
-  "e": "<b>GCMP</b>はWPA3などで使う強い暗号化方式で、Layer 2で設定します。認証キー管理の<b>PSK-SHA2</b>は、より安全なハッシュを使うPSKです。",
+  "e": "<b>GCMP</b>はWPA3などで使う強い暗号化方式で、<b>PSK-SHA2</b>はより安全なハッシュを使うPSKです。暗号化しないオープンではなく、802.1XやTKIP、WebページとWEPの組み合わせでもありません。",
   "m": "GCMP＝強い暗号、PSK-SHA2＝安全なPSK",
   "page": 5,
   "x": "WLANs > Edit 'LAB-NET' > Security > Layer 2\n  Layer 2 Security   [ WPA2+WPA3  v ]\n  WPA2/WPA3 Encryption\n    [ ]CCMP128(AES)   [x]GCMP256\n  Authentication Key Management\n    802.1X     [ ] Enable\n    PSK        [ ] Enable\n    PSK-SHA2   [x] Enable",
@@ -172,7 +172,7 @@
   "t": "社員300人の会社で、無線LANにWPA2-Personal（PSK）を使っています。この方式の弱点として正しいものはどれですか。",
   "o": ["全員で同じキーを使うので、1人から漏れると全体が危険になる", "利用者ごとにRADIUSサーバーで認証するので、設定が複雑になる", "暗号化を行わないので、通信の中身が丸見えになる", "802.1Xに対応したクライアントしか接続できない"],
   "a": 0,
-  "e": "<b>Personal</b>は全員共通の<b>PSK（事前共有キー）</b>を使うため、1人から漏れると全員が危険になります。人の出入りが多い組織では、利用者ごとに認証する<b>Enterprise</b>が向いています。",
+  "e": "<b>Personal</b>は全員共通の<b>PSK</b>を使うため、1人から漏れると全員が危険になります。RADIUSで1人ずつ認証し、802.1X対応が必要なのはEnterpriseのほうで、Personalでもデータは暗号化されます。",
   "m": "PSKは全員共通のカギ、1人漏れたら全滅",
   "page": 2
  },

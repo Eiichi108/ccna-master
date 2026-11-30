@@ -104,7 +104,7 @@
   "rg": "run",
   "o": ["transport input telnet", "crypto key generate rsa", "service password-encryption", "ip ssh disable"],
   "a": 1,
-  "e": "出力は、<b>RSAの鍵がない</b>ためSSHが無効だと示しています。ホスト名とドメイン名があれば、<b>crypto key generate rsa</b> で鍵を作れます。",
+  "e": "出力は、<b>RSAの鍵がない</b>ためSSHが無効だと示しているので、<b>crypto key generate rsa</b> で鍵を作ります。transport input telnet はTelnetを許す設定、service password-encryption はパスワードを隠す設定で、ip ssh disable というコマンドはありません。",
   "m": "SSH Disabled＋RSA keys→鍵を作る"
  }
 ]
