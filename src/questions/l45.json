@@ -91,5 +91,17 @@
   "x": "WLANs > Edit 'STAFF'\n  General | Security | QoS | Policy-Mapping | Advanced\n\n  Profile Name      STAFF\n  SSID              STAFF\n  Status            [x] Enabled\n  Radio Policy      [ All            v ]\n  Interface/Interface Group(G)  [ guest      v ]",
   "rd": "①Statusにチェックがあり、WLAN自体は有効だと確かめる<br>②Interface/Interface Group(G) の行で、選ばれているインターフェース名を読む<br>③社員用に使いたいインターフェース名と比べる",
   "rg": "wlc"
+ },
+ {
+  "id": "N45-01",
+  "k": "one",
+  "tag": "無線",
+  "lv": 2,
+  "page": 2,
+  "t": "WLCで新しいWLANを、プロファイル名「GUEST-PROF」、SSID「Guest-WiFi」、ID 5 で作り、Status を Enabled にしました。来客のスマートフォンのWi-Fi一覧に表示される名前はどれですか。",
+  "o": ["Guest-WiFi", "GUEST-PROF", "5", "WLCのホスト名"],
+  "a": 0,
+  "e": "端末の一覧に出る名前は <b>SSID</b> なので「Guest-WiFi」です。プロファイル名はWLCの中でWLANを区別する名前、ID はWLCの中の番号で、どちらも端末には見えません。",
+  "m": "端末に見えるのはSSID、プロファイル名は中の名前"
  }
 ]

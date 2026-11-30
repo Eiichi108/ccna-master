@@ -85,5 +85,20 @@
   "a": 0,
   "e": "自分で答えられない問い合わせを外部のDNSサーバーへ回すのが<b>DNSフォワーダー</b>です。CNAMEは別名の登録、ip helper-address はDHCPのリレー、PATはアドレス変換で、名前を引けない原因には効きません。",
   "m": "答えられない問い合わせを回す＝フォワーダー"
+ },
+ {
+  "id": "N61-01",
+  "k": "one",
+  "tag": "管理",
+  "lv": 2,
+  "page": 7,
+  "t": "図を参照してください。R1で show を打ちまちがえたところ、このように表示されて、しばらく待たされました。社内にDNSサーバーはなく、R1に名前を引かせる必要もありません。待たされないようにする設定として最も適切なものはどれですか。",
+  "x": "R1# shwo ip route\nTranslating \"shwo\"...domain server (255.255.255.255)\n% Unknown command or computer name, or unable to find\ncomputer address",
+  "rd": "①打ちまちがえた単語が \"shwo\" と出ている<br>②Translating は名前をアドレスに変えようとしている印<br>③DNSに問い合わせて待たされている",
+  "rg": "run",
+  "o": ["no ip domain-lookup", "ip name-server 255.255.255.255", "no ip http server", "service password-encryption"],
+  "a": 0,
+  "e": "ルーターは知らない単語を<b>ホスト名とみなしてDNSに問い合わせる</b>ので、名前解決を使わないなら <b>no ip domain-lookup</b> で止めます。ip name-server は問い合わせ先を決める設定で待ち時間はなくならず、Web管理やパスワードの設定は関係ありません。",
+  "m": "打ちまちがいで待つ→no ip domain-lookup"
  }
 ]

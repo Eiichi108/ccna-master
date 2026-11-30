@@ -100,5 +100,17 @@
   "x": "設定済み（メイン）：\nipv6 route 2001:db8:5::10/128 2001:db8:12::2",
   "rd": "①設定済みのメインは末尾に数字がない<br>②R3側のリンクは 2001:db8:13::/64 で、R3は ::3<br>③1台だけ宛てなので /128 のまま",
   "rg": "topo"
+ },
+ {
+  "id": "N52-01",
+  "k": "one",
+  "tag": "IPv6",
+  "lv": 1,
+  "page": 2,
+  "t": "R1に ipv6 route で 2001:db8:3::/64 への道を設定し、show ipv6 route にも S の行が出ています。しかし、R1はIPv6のパケットを転送しません。足りない設定はどれですか。",
+  "o": ["ipv6 unicast-routing", "ip routing", "ipv6 enable", "ip route 0.0.0.0 0.0.0.0"],
+  "a": 0,
+  "e": "Ciscoルーターは、<b>ipv6 unicast-routing</b> を入れるまでIPv6のパケットを転送しません。ip routing と ip route はIPv4の設定、ipv6 enable はインターフェースにリンクローカルを付けるだけです。",
+  "m": "IPv6の転送はipv6 unicast-routingから"
  }
 ]

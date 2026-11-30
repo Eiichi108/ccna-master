@@ -91,5 +91,17 @@
   "a": 2,
   "e": "時刻をもらう側は、相手の stratum に1を足すので、R1が<b>4</b>、R2は<b>5</b>、R3は<b>6</b> です。4 と 5 はR1・R2の値で、7 は1つ多く足しています。",
   "m": "NTPは1段もらうごとにstratumが＋1"
+ },
+ {
+  "id": "N62-01",
+  "k": "one",
+  "tag": "管理",
+  "lv": 1,
+  "page": 7,
+  "t": "R2はNTPで同期できましたが、時刻が世界共通の時刻（UTC）のまま表示され、日本の時刻より9時間遅れて見えます。日本の時刻で表示させる設定はどれですか。",
+  "o": ["clock timezone JST 9", "ntp master 9", "ntp server JST 9", "clock set 9"],
+  "a": 0,
+  "e": "NTPがそろえるのは <b>UTC</b> なので、<b>clock timezone JST 9</b> で9時間進めて表示します。ntp master は自分が時刻の元になる設定、ntp server は時刻をもらう相手の指定で、clock set は時刻を手で決めるコマンドです。",
+  "m": "NTPはUTC。日本で見るならclock timezone"
  }
 ]
