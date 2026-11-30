@@ -73,7 +73,7 @@
   "o": ["Local", "FlexConnect", "Sniffer", "Bridge"],
   "a": 2,
   "e": "<b>Sniffer</b> モードのAPは、無線の通信を<b>キャプチャ</b>して、解析ソフトのあるPCへ送ります。Monitor は電波の監視、Bridge は建物間を無線でつなぐモードです。",
-  "m": "キャプチャ＝Sniffer"
+  "m": "通信のキャプチャ（取り込み）＝Sniffer"
  },
  {
   "id": "N44-01",
