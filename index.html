@@ -752,7 +752,7 @@ function qScreen(q,head,onNext,onAns){
   let res=null,sx=null,sy=0;const qv=$("#qv");
   qv.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;};
   qv.ontouchend=e=>{if(sx===null||res===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(dx<-60&&Math.abs(dx)>Math.abs(dy)*1.5)onNext();};
-  qWidget($("#qb"),q,ok=>{res=ok;if(onAns)onAns(ok);if(ok===false){setTimeout(()=>{const v=$("#qv");if(v&&!v.hidden&&$("#qw"))openSpread(q,false,onNext);},700);}$("#acts").hidden=false;$("#swh").hidden=!("ontouchstart" in window);$("#acts").scrollIntoView({behavior:"smooth",block:"nearest"});});
+  qWidget($("#qb"),q,ok=>{res=ok;if(onAns)onAns(ok);$("#acts").hidden=false;$("#swh").hidden=!("ontouchstart" in window);$("#acts").scrollIntoView({behavior:"smooth",block:"nearest"});});
   $("#nq").onclick=onNext;
   $("#spb").onclick=()=>openSpread(q,res,onNext);
 }
