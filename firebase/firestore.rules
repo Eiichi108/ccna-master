@@ -1,0 +1,16 @@
+rules_version = '2';
+// 公開サイトの「名前で保存」用。users/{名前}/data/ の progress2 と sessions だけを読み書きできる。
+// 一覧の取得（だれの名前があるか）と削除はできない。中身は JSON の文字列 j と保存時刻 t だけ。
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{name}/data/{doc} {
+      allow get: if doc in ['progress2', 'sessions'];
+      allow create, update: if doc in ['progress2', 'sessions']
+        && name.size() >= 4 && name.size() <= 40
+        && request.resource.data.keys().hasOnly(['j', 't'])
+        && request.resource.data.j is string
+        && request.resource.data.j.size() < 400000
+        && request.resource.data.t is int;
+    }
+  }
+}

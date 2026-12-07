@@ -381,7 +381,7 @@ body.incls #tabs{display:none!important}body.incls{padding-bottom:0}@media(max-w
 </style>
 </head>
 <body>
-<header class="top"><button class="back" id="back" hidden>‹ 戻る</button><h1 id="ttl">CCNA Master</h1><button class="srchb" id="srchB" aria-label="さがす"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="srchb" id="setB" aria-label="表示の設定"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><span class="pill" id="pill"></span></header>
+<header class="top"><button class="back" id="back" hidden>‹ 戻る</button><h1 id="ttl">CCNA Master</h1><button class="srchb" id="srchB" aria-label="さがす"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button><button class="srchb" id="setB" aria-label="設定"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><span class="pill" id="pill"></span></header>
 <main id="app"><p class="empty">読み込み中…</p></main>
 <nav class="tabs" id="tabs">
 <button data-v="course"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 16.5 12 12h4l1.5-4"/></svg>講座</button>
@@ -477,7 +477,7 @@ const SPAGES=[{t:"模擬試験",s:"本番の分野の割合・時間制限つき
  {t:"用語集",s:"授業に出てくる用語の説明",k:["用語","用語集","辞書"],go:()=>go("gloss")},
  {t:"一問一答（分野全体から出題）",s:"分野をえらんで、順番と範囲を決めて解く",k:["一問一答","分野"],go:()=>top("one")},
  {t:"講座の一覧",s:"全81回の授業・教科書・問題",k:["講座","一覧","ホーム"],go:()=>top("course")},
- {t:"表示の設定",s:"ダークモード・文字の大きさ",k:["設定","ダーク","ライト","文字","大きさ","テーマ"],go:()=>openSettings()}];
+ {t:"設定",s:"ダークモード・文字の大きさ・名前で進み具合を保存",k:["設定","ダーク","ライト","文字","大きさ","テーマ","名前","同期","引き継ぎ","ユーザー"],go:()=>openSettings()}];
 function openSearch(){sheet("さがす",`<input class="inp" id="sq" placeholder="例：VLAN、OSPF、サブネット" style="width:100%;margin:0 0 6px" autocomplete="off"><div id="sres" class="sres"><p class="sub">授業の回・問題・用語集・ページ（模擬試験など）をまとめてさがします。</p></div>`);
   const inp=$("#sq");setTimeout(()=>inp.focus(),50);
   const draw=()=>{const k=inp.value.trim().toLowerCase(),R=$("#sres");if(!k){R.innerHTML=`<p class="sub">授業の回・問題・用語集・ページ（模擬試験など）をまとめてさがします。</p>`;return;}
@@ -494,12 +494,21 @@ function openSearch(){sheet("さがす",`<input class="inp" id="sq" placeholder=
     R.querySelectorAll("[data-sg]").forEach(b=>b.onclick=()=>{const g=GL.find(x=>x.t===b.dataset.sg);sheet(g.t,`<div>${g.s}</div>${g.a?`<div class="anal">${esc(g.a)}</div>`:""}<button class="btn sm" id="sback" style="margin-top:12px">‹ 検索に戻る</button>`);$("#sback").onclick=()=>{const v=k;openSearch();$("#sq").value=v;$("#sq").oninput();};});};
   inp.oninput=draw;}
 document.getElementById("srchB").onclick=openSearch;
-/* 表示の設定（テーマ・文字の大きさ）。進捗とは別のキーに保存 */
+/* 設定（テーマ・文字の大きさは進捗とは別のキーに保存。名前で保存はクラウド同期の useName） */
 const UIK="ccna_master_ui";let UI={th:"auto",fs:0};try{UI=Object.assign(UI,JSON.parse(localStorage.getItem(UIK)||"{}"));}catch(e){}
 function applyUI(){const r=document.documentElement;if(UI.th==="light"||UI.th==="dark")r.dataset.theme=UI.th;else delete r.dataset.theme;if(UI.fs)r.dataset.fs=UI.fs;else delete r.dataset.fs;}
 function openSettings(){const seg=(k,opts)=>`<div class="seg" style="display:flex;margin:6px 0 16px">${opts.map(([v,l])=>`<button data-${k}="${v}" class="${String(UI[k])===String(v)?"on":""}" style="flex:1">${l}</button>`).join("")}</div>`;
-  sheet("表示の設定",`<div class="pgh">テーマ</div>${seg("th",[["auto","自動"],["light","ライト"],["dark","ダーク"]])}<div class="pgh">文字の大きさ（教科書・問題）</div>${seg("fs",[[0,"標準"],[1,"大きめ"],[2,"特大"]])}<p class="sub">「自動」は端末の設定（ライト・ダーク）に合わせます。この端末だけに保存されます。</p><p class="sub">一度開いたサイトは、電波がないときも教科書・問題を使えます。授業の音声は、一度再生した回だけ保存されます。</p>`);
-  $("#shB").querySelectorAll("[data-th],[data-fs]").forEach(b=>b.onclick=()=>{if(b.dataset.th)UI.th=b.dataset.th;else UI.fs=+b.dataset.fs;try{localStorage.setItem(UIK,JSON.stringify(UI));}catch(e){}applyUI();openSettings();});}
+  const nm=SYNC&&SYNC.kind==="name"?SYNC.name:"";
+  const sync=SYNC&&SYNC.kind==="claude"?"":`<div class="pgh">名前で進み具合を保存</div>`+(nm
+    ?`<p>「<b>${esc(nm)}</b>」で保存しています。ほかの端末やブラウザでも同じ名前を入れると、続きから使えます。</p><button class="btn sm" id="nmOff">名前をやめる（この端末だけに保存）</button>`
+    :`<p class="sub" style="margin-top:0">名前を入れると、進み具合がその名前で保存され、ほかの端末やブラウザでも続きから使えます。</p><input class="inp" id="nmI" placeholder="例：yamada-taro-ccna" maxlength="40" autocomplete="off" style="width:100%;margin:0 0 8px"><button class="btn" id="nmB">この名前で保存</button>
+      <p class="sub">・同じ名前を入れた人は、進み具合を見たり書きかえたりできます。ほかの人とかぶらない、少し長めの名前にしてください。<br>・この端末の今の進み具合も、その名前の分と合わせて保存されます。</p>`);
+  sheet("設定",`<div class="pgh">テーマ</div>${seg("th",[["auto","自動"],["light","ライト"],["dark","ダーク"]])}<div class="pgh">文字の大きさ（教科書・問題）</div>${seg("fs",[[0,"標準"],[1,"大きめ"],[2,"特大"]])}<p class="sub">「自動」は端末の設定（ライト・ダーク）に合わせます。この端末だけに保存されます。</p>${sync}<p class="sub">一度開いたサイトは、電波がないときも教科書・問題を使えます。授業の音声は、一度再生した回だけ保存されます。</p>`);
+  $("#shB").querySelectorAll("[data-th],[data-fs]").forEach(b=>b.onclick=()=>{if(b.dataset.th)UI.th=b.dataset.th;else UI.fs=+b.dataset.fs;try{localStorage.setItem(UIK,JSON.stringify(UI));}catch(e){}applyUI();openSettings();});
+  const nb=$("#nmB");if(nb){const ni=$("#nmI");ni.onkeydown=e=>{if(e.key==="Enter")nb.click();};
+    nb.onclick=async()=>{const n=normName(ni.value),er=nameErr(n);if(er){toast(er);return;}nb.disabled=true;nb.textContent="読み込み中…";
+      const ok=await useName(n);if(ok){toast("「"+n+"」で保存します");openSettings();}else{nb.disabled=false;nb.textContent="この名前で保存";toast("つながりませんでした。電波のよいところでもう一度ためしてください。");}};}
+  const no=$("#nmOff");if(no)no.onclick=async()=>{if(!confirm("名前での保存をやめますか？\n（この端末の進み具合は残ります。名前の分も消えません）"))return;await useName("");toast("この端末だけに保存します");openSettings();};}
 document.getElementById("setB").onclick=openSettings;applyUI();
 /* オフライン用の保存（sw.js）。使えない環境では何もしない */
 if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
@@ -1260,14 +1269,34 @@ async function boot(){
   }catch(e){app.innerHTML=`<p class="empty">データを読み込めませんでした。ページを開き直してください。</p>`;return;}
   DOM.forEach(d=>DM[d.id]=d);LES.forEach(l=>LM[l.id]=l);QS.forEach(q=>QM[q.id]=q);CP.forEach(c=>(c.q||[]).forEach(id=>QCP[id]=c));buildGloss();
   ORDER=ORDER.filter(id=>QM[id]);{const g={};QS.forEach(q=>{const k=strip(q.t).replace(/\s+/g,"");(g[k]=g[k]||[]).push(q);});Object.values(g).forEach(a=>{if(a.length>1)a.forEach(q=>q.sim=a.length);});}for(const k in RAWDS){const nk=k.replace(/^ng:/,"ng_");const ss=unpackSess(nk,RAWDS[k]);if(ss)S.ds[skey(ss.dom,ss.ng,ss.lv)]=ss;}ORDER.forEach(id=>{const l=QM[id].lt;(MAINBY[l]=MAINBY[l]||[]).push(id);});const h=location.hash.slice(1);view=TOP.includes(h)?h:"course";render();
-  try{if(!window.claude||!claude.use)return;
-    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;
-    const id=await user.id();if(!id)return;const col=db.collection("data/users/"+id);const rP=col.doc("progress2"),rS=col.doc("sessions"),rOld=col.doc("progress");
+  try{if(window.claude&&claude.use){
+      const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);if(!db||!user)return;
+      const id=await user.id();if(!id)return;const col=db.collection("data/users/"+id);SYNC={kind:"claude"};await connect(col.doc("progress2"),col.doc("sessions"),col.doc("progress"));return;}
+    const nm=(()=>{try{return localStorage.getItem(NMK)||"";}catch(e){return"";}})();
+    if(nm){SYNC={kind:"name",name:nm};if(!(await connect(fbDoc(nm,"progress2"),fbDoc(nm,"sessions"),null)))toast("「"+nm+"」の進み具合を読み込めませんでした。電波のよいところで開き直してください。");}
+  }catch(e){if(SYNC&&SYNC.kind==="name")toast("「"+SYNC.name+"」の進み具合を読み込めませんでした（"+(e&&e.message||"エラー")+"）");}
+}
+/* ---------- クラウド同期 ----------
+   claude.ai で開いたときは claude のユーザーID、公開サイトでは設定で入れた名前（Firebase の Firestore）で保存する。
+   どちらも「取り出す → 端末の進み具合と合わせる（解いた回数が多いほうを残す）→ 保存」 */
+const FB={key:"AIzaSyAarLftBfFj3bsVNrpQIiyIKMQyjOCCUN4",base:"https://firestore.googleapis.com/v1/projects/ccna-master-sync/databases/(default)/documents/"};
+const NMK="ccna_master_name";let SYNC=null,PULL=null,lastPull=0;
+const normName=s=>String(s||"").normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
+const nameErr=n=>n.length<4?"名前は4文字以上にしてください":n.length>40?"名前は40文字までです":/[\/\\\x00-\x1f]/.test(n)?"「/」などの記号は使えません":"";
+/* Firestore の1文書を {get, set} で読み書きする（中身は JSON の文字列1つ） */
+function fbDoc(name,d){const u=FB.base+"users/"+encodeURIComponent(name)+"/data/"+d+"?key="+FB.key;
+  return{async get(){const r=await fetch(u,{cache:"no-store"});if(r.status===404)return null;if(!r.ok)throw new Error("HTTP "+r.status);const j=await r.json(),v=j.fields&&j.fields.j&&j.fields.j.stringValue;return v?JSON.parse(v):null;},
+    async set(o){const body=JSON.stringify({fields:{j:{stringValue:JSON.stringify(o)},t:{integerValue:String(Date.now())}}});
+      const r=await fetch(u,{method:"PATCH",headers:{"content-type":"application/json"},body,keepalive:body.length<60000});if(!r.ok)throw new Error("HTTP "+r.status);}};}
+document.addEventListener("visibilitychange",async()=>{if(!PULL||document.hidden||Date.now()-lastPull<5000)return;lastPull=Date.now();if(saving)return;
+  try{const v0=JSON.stringify(packAll());if(await PULL(false)){if(JSON.stringify(packAll())!==v0){save();if(view!=="play"&&view!=="class")render();}}}catch(e){}});
+async function connect(rP,rS,rOld){
+    PULL=null;dbP=dbS=null;lastP=lastS="";
     const TO=p=>Promise.race([p,new Promise(r=>setTimeout(()=>r("TO"),10000))]);
     const dat=x=>x&&typeof x.data==="function"?x.data():x;
     const pull=async(first)=>{
     let [p2,s2]=await Promise.all([TO(rP.get()),TO(rS.get())]);if(p2==="TO"||s2==="TO")return false;p2=dat(p2);s2=dat(s2);
-    if(!p2&&first){const o=dat(await TO(rOld.get()));if(o&&o!=="TO"&&o.st){p2={st:o.st,opt:o.opt,cli:o.cli,lab:o.lab,last:o.last};if(!s2&&o.ds)s2={ds:o.ds};}}
+    if(!p2&&first&&rOld){const o=dat(await TO(rOld.get()));if(o&&o!=="TO"&&o.st){p2={st:o.st,opt:o.opt,cli:o.cli,lab:o.lab,last:o.last};if(!s2&&o.ds)s2={ds:o.ds};}}
     if(p2&&p2.st){const rst=unpackSt(p2.st);for(const k in rst){const a=S.st[k],b=rst[k];if(!a||((b.c||0)+(b.w||0))>((a.c||0)+(a.w||0)))S.st[k]=Object.assign({},b,a&&a.m?{m:a.m}:{});}
       ["cli","lab"].forEach(k=>{if(p2[k])S[k]=Object.assign({},p2[k],S[k]);});if(p2.last&&!S.last)S.last=p2.last;if(p2.opt)S.opt=p2.opt;if(p2.cls&&p2.clsv===2)S.cls=Object.assign({},p2.cls,S.cls||{});if(p2.rate&&!S.rate)S.rate=p2.rate;
       if(p2.mxh&&p2.mxh.length){const m={};(S.mxh||[]).concat(p2.mxh).forEach(h=>m[h.id]=h);S.mxh=Object.values(m).sort((a,b)=>b.end-a.end).slice(0,20);}
@@ -1276,11 +1305,18 @@ async function boot(){
       if(r&&r.ids&&!fin.has(r.id)&&view!=="examq"&&(!S.mx||r.id>S.mx.id||(r.id===S.mx.id&&r.i>S.mx.i)))S.mx=Object.assign({},r,{_t:0});}
     if(s2&&s2.ds)for(const k in s2.ds){const b=unpackSess(k.replace(/^ng:/,"ng_"),s2.ds[k]);if(!b)continue;const kk=skey(b.dom,b.ng,b.lv),a=S.ds[kk];if(!a||(b.i>(a.i||0)&&!(view==="play"&&arg===a)))S.ds[kk]=b;}
       return true;};
-    if(!(await pull(true)))return;
-    let lastPull=Date.now();document.addEventListener("visibilitychange",async()=>{if(document.hidden||Date.now()-lastPull<5000)return;lastPull=Date.now();if(saving)return;
-      try{const v0=JSON.stringify(packAll());if(await pull(false)){if(JSON.stringify(packAll())!==v0){save();if(view!=="play"&&view!=="class")render();}}}catch(e){}});
-    dbP=rP;dbS=rS;save();flush();if(["one","course","line","side","review"].includes(view))render();
-  }catch(e){}
+    if(!(await pull(true)))return false;
+    PULL=pull;lastPull=Date.now();dbP=rP;dbS=rS;save();flush();if(["one","course","line","side","review"].includes(view))render();return true;
+}
+/* 設定の「名前で保存」から呼ぶ。name が空なら同期をやめる（端末の進み具合はそのまま残す） */
+async function useName(name){
+  if(dbP){clearTimeout(tmr);await flush();}
+  PULL=null;dbP=dbS=null;
+  if(!name){SYNC=null;try{localStorage.removeItem(NMK);}catch(e){}return true;}
+  SYNC={kind:"name",name};
+  let ok=false;try{ok=await connect(fbDoc(name,"progress2"),fbDoc(name,"sessions"),null);}catch(e){ok=false;}
+  if(!ok){SYNC=null;return false;}
+  try{localStorage.setItem(NMK,name);}catch(e){}return true;
 }
 boot();
 }

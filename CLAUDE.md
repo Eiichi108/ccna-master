@@ -21,6 +21,8 @@ CCNA 200-301 の学習サイト。GitHub Pages で公開している：https://e
   - `base/` … `glossary`（用語集 G）、`figures`（図解レッスン L）、`commands`（コマンド練習 C）、`labs`（設定演習 B）、`guides`（図・出力の読み方ガイド RG）、`classes`（各回一覧 CP）、`domains`（分野 D）
 - `data.json` … build で作る出力（1行に圧縮）。レコードの種類は `r` で区別し、Q（問題）・O（出題順）・QP（問題→[回, ページ]）と、CP・L の `q`（問題IDの一覧）は問題から自動で作られる（src/base 側の `q` は使われない）
 - `index.html` … アプリ本体（HTML/CSS/JS を1ファイルに）。進捗は localStorage（キー `ccna_master_pub1`）に保存
+  - 設定の「名前で進み具合を保存」：入れた名前（`ccna_master_name`）で Firebase の Firestore（プロジェクト `ccna-master-sync`、東京）の `users/{名前}/data/progress2`・`sessions` に保存する（REST で読み書き、中身は JSON 文字列 `j`）。名前を知っている人は読み書きできる（家族・友人向けの割り切り）。claude.ai で開いたときは今まで通り claude のユーザーIDで保存
+- `firebase/` … Firestore のルール（`firestore.rules`）。直したら `firebase` フォルダーで `npx firebase-tools deploy --only firestore:rules`（作業者の Google アカウントでログイン済みのとき）
 - `audio/lNN.mp3` … 第NN回の授業音声（1回1本）。字幕との対応は `cls.seg`
 - `tools/` … `build.py`（src→data.json、最後に check も実行）、`check.py`、`srcio.py`（src の読み書き・整形の共通部品）、`rd.py`（読み `y` の変換表 `auto()`）、`audio/voicevox_build.py`（授業音声づくり）
 
