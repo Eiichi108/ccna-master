@@ -40,7 +40,7 @@ h3{font-size:18px;margin:18px 0 6px}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tabs button{border:0;background:none;padding:8px 2px 10px;font-size:12px;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
 nav.tabs button{position:relative}.tbdg{position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ng);color:#fff;font-size:11px;font-weight:800;line-height:18px}
-.rvl{padding:10px 14px;display:block;width:100%;text-align:left}.rvl .sub{font-size:13px}
+.rvl{padding:10px 14px;display:block;width:100%;text-align:left}.rvt{margin-top:4px}.rvt.more{cursor:pointer}.rvt.more:focus-visible{outline:2px solid var(--acc)}.rvl .sub{font-size:13px}
 nav.tabs button.on{color:var(--ink);font-weight:800}
 nav.tabs button.on svg{stroke:var(--acc)}
 .ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -96,9 +96,9 @@ html,button,a,input,select,label{touch-action:manipulation}
 .lcard h3:first-child{margin-top:0}
 .lcard h3{font-size:20px;padding-left:12px;border-left:6px solid var(--c);line-height:1.3}
 .big1{font-size:19px;line-height:1.75}
-.dots{display:flex;gap:12px;row-gap:18px;justify-content:center;flex-wrap:wrap;margin:12px 0}
-.dots button{width:14px;height:14px;border-radius:50%;border:0;background:var(--line);padding:0;position:relative}.dots button::before{content:"";position:absolute;inset:-9px -6px}
-.dots button.on{background:var(--c);width:28px;border-radius:6px}
+.dots{display:flex;gap:8px;row-gap:10px;max-width:100%;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.dots button{width:24px;height:24px;border-radius:50%;border:0;background:var(--line);padding:0;flex:none}
+.dots button.on{background:var(--c);width:36px;border-radius:12px}
 .decknav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .lbody table,.qbox table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0}
 .lbody td,.lbody th{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
@@ -552,7 +552,7 @@ ${cs.map(c=>{const b=TB[c.n],has=b&&b.cls&&(b.cls.seg||b.n<=6),sc=ok(c),pos=(S.c
 ${has?`<span class="row" style="margin-top:6px;gap:6px"><button class="btn sm pri" data-c="${c.n}">▶ 授業</button><button class="btn sm" data-b="${c.n}">教科書</button>${c.q.length?`<button class="btn sm" data-q="${c.n}">問題 ${c.q.length}</button>`:""}</span>`:""}</span></div>`;}).join("")}</details>`;}).join("")}<p class="sub" style="margin-top:18px;text-align:center">授業音声：VOICEVOX:四国めたん / VOICEVOX:ずんだもん<br>問題・教科書はすべてオリジナルです。Cisco、CCNAは Cisco Systems, Inc. の商標です。</p>`;
   $("#gl").onclick=()=>go("gloss");bindHome();
   app.querySelectorAll("details.ldom").forEach(e=>e.ontoggle=()=>{S.copen=Object.assign({},S.copen,{[e.dataset.dd]:e.open});save();});
-  app.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b,B=TBS.find(x=>x.n===n),k=(S.bk||{})[n]||0;go("book",{n,i:B?Math.min(k,B.pages.length-1):0});});
+  app.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b,B=TBS.find(x=>x.n===n),k=bookPos(n)||0;go("book",{n,i:B?Math.min(k,B.pages.length-1):0});});
   app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>go("class",{n:+b.dataset.c}));
   app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>lessonQuiz(+b.dataset.q));
 }
@@ -567,9 +567,11 @@ function homeCards(){const L=S.lastb,c=L&&CP.find(x=>x.n===L.n),B=c&&TBS.find(b=
 function bindHome(){const L=S.lastb,r=$("#hres");if(r)r.onclick=()=>{if(!L||!CP.find(x=>x.n===L.n))return go("class",{n:1});if(L.k==="b")go("book",{n:L.n,i:L.i||0});else go("class",{n:L.n});};
   const e=$("#hexm");if(e)e.onclick=()=>go("exam",null);}
 /* 回のカードの進み具合（授業は何分まで、教科書は何ページまで。記録がなければ全体の長さ） */
-function progTxt(n,b,pos){const N=b.pages.length,bk=(S.bk||{})[n],seg=b.cls&&b.cls.seg;
+function progTxt(n,b,pos){const N=b.pages.length,bk=bookPos(n),seg=b.cls&&b.cls.seg;
   const cls=pos&&seg&&seg[pos]?`授業 ${Math.max(1,Math.round(seg[pos][0]/60))}/${clsMin(b)}分まで`:`授業 約${clsMin(b)}分`;
-  const tb=bk?`教科書 ${Math.min(bk+1,N)}/${N}ページまで`:`教科書 ${N}ページ`;return cls+"・"+tb;}
+  const tb=bk!==undefined?`教科書 ${Math.min(bk+1,N)}/${N}ページまで`:`教科書 ${N}ページ`;return cls+"・"+tb;}
+/* その回の教科書の続きのページ（回ごとの記録 S.bk と、最後に開いたページ S.lastb の大きい方） */
+function bookPos(n){const a=(S.bk||{})[n],L=S.lastb,b=L&&L.k==="b"&&L.n===n?L.i||0:undefined;if(a===undefined&&b===undefined)return undefined;return Math.max(a||0,b||0);}
 /* ---------- LINES ---------- */
 function vLine(){
   const D=DM[arg],s=domStat(arg),ls=LES.filter(l=>l.d===arg);ttl.textContent=D.name;
@@ -975,7 +977,7 @@ function vReview(){
   const won=QS.filter(q=>{const t=stOf(q.id);return t.w>0&&t.l===1;}).length;
   /* 復習リスト：間違えたあと、まだ正解し直していない問題（最後の答えが不正解）。間違えた回数の多い順 */
   const rl=wrong.slice().sort((a,b)=>(stOf(b.id).w||0)-(stOf(a.id).w||0)||(QCP[a.id]?QCP[a.id].n:99)-(QCP[b.id]?QCP[b.id].n:99));
-  const rlRow=q=>`<button class="card rvl" data-rq="${q.id}" style="border-left:8px solid ${DM[q.d].c}"><span class="sub">${qMeta(q)}・間違えた回数 ${stOf(q.id).w||1}</span> ${lvChip(q)}<span style="display:block">${esc(cut(strip(q.t),70))}</span></button>`;
+  const rlRow=q=>{const full=strip(q.t),long=full.length>70;return`<div class="card rvl" style="border-left:8px solid ${DM[q.d].c}"><span class="sub">${qMeta(q)}・間違えた回数 ${stOf(q.id).w||1}</span> ${lvChip(q)}<div class="rvt${long?" more":""}" data-tid="${q.id}" ${long?`role="button" tabindex="0" aria-expanded="false" title="押すと全文を表示"`:""}>${esc(long?cut(full,70):full)}</div><div class="row" style="margin-top:8px"><button class="btn sm" data-rq="${q.id}">この問題を解く</button>${long?`<span class="sub" style="font-size:12.5px">文章を押すと全文</span>`:""}</div></div>`;};
   app.innerHTML=`<h2>復習リスト（${rl.length}）</h2><p class="sub">間違えた問題が自動で集まります。正解し直すとリストから外れます。${won?`これまでに克服した問題：<b>${won}問</b>`:""}</p>
 ${rl.length?`<div class="row" style="margin:6px 0 10px"><button class="btn sm pri" id="rw2">リストを全部解き直す（${rl.length}）</button></div>${rl.slice(0,20).map(rlRow).join("")}${rl.length>20?`<details><summary class="sub" style="cursor:pointer;margin:6px 0">残りの${rl.length-20}問を表示</summary>${rl.slice(20).map(rlRow).join("")}</details>`:""}`:`<div class="card sub">復習リストは空です。</div>`}
 <h2 style="margin-top:22px">問題マップ</h2><p class="sub">分野の名前を押すと開きます。1マスが1問です。マスを押すと、どの回のどんな問題かが見られます（そこから解けます）。</p>
@@ -986,6 +988,7 @@ ${DOM.map(d=>{const qs=QS.filter(q=>q.d===d.id);const s=domStat(d.id);return`<de
   app.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>qPeek(b.dataset.q));
   app.querySelectorAll("details.qmd").forEach(e=>e.ontoggle=()=>{S.qmo=Object.assign({},S.qmo,{[e.dataset.qd]:e.open});save();});
   app.querySelectorAll("[data-rq]").forEach(b=>b.onclick=()=>startPlay([b.dataset.rq],"復習リストから1問"));
+  app.querySelectorAll(".rvt.more").forEach(t=>{const tog=()=>{const q=QM[t.dataset.tid],op=t.getAttribute("aria-expanded")!=="true";t.textContent=op?strip(q.t):cut(strip(q.t),70);t.setAttribute("aria-expanded",op);};t.onclick=tog;t.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tog();}};});
   const rw2=$("#rw2");if(rw2)rw2.onclick=()=>startPlay(rl.map(q=>q.id),"復習リスト");
   $("#rw").onclick=()=>startPlay(shuffle(wrong.map(q=>q.id)),"間違えた問題");
   $("#rt").onclick=()=>startPlay(shuffle(todo.map(q=>q.id)).slice(0,10),"まだの問題から10問");
