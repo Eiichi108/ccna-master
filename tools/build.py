@@ -100,7 +100,21 @@ for l in LM.values():
     l["q"] = keep
 
 # ---- data.json（並び順はサイトが前提にしている元の順のまま）----
-out = (base["D"] + base["L"] + base["G"] + base["C"] + base["B"] + base["CP"]
+# 旧50回の「図解カード」（L の cards）は、どの画面からも開かれないので data.json に入れない（L は回と分野の対応にだけ使う）
+L_OUT = [{k: v for k, v in x.items() if k != "cards"} for x in base["L"]]
+# 用語集：その用語が最初に出てくる回（n）を付ける（サイトの用語集を分野ごとに分けて見せるため）
+def _first_lesson(g):
+    keys = [g["t"]] + g.get("al", [])
+    for n in sorted(TB):
+        if any(k in TB[n].get("terms", []) for k in keys):
+            return n
+    for n in sorted(TB):
+        txt = json.dumps(TB[n]["pages"], ensure_ascii=False)
+        if any(k in txt for k in keys):
+            return n
+    return 0
+G_OUT = [dict(g, n=_first_lesson(g)) for g in base["G"]]
+out = (base["D"] + L_OUT + G_OUT + base["C"] + base["B"] + base["CP"]
        + [TB[n] for n in sorted(TB)]
        + [{"r": "O", "ids": ids}, {"r": "QP", "m": qp}]
        + base["RG"] + newQ)
