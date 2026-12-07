@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CCNA 200-301 をゼロから学べる無料の学習サイト。音声つきの授業81回、図解の教科書、オリジナル問題844問、本番形式の模擬試験。">
+<meta name="theme-color" content="#0a5cff">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="CCNA Master">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CCNA Master">
+<meta property="og:title" content="CCNA Master｜CCNA 200-301 をゼロから学ぶ">
+<meta property="og:description" content="CCNA 200-301 をゼロから学べる無料の学習サイト。音声つきの授業81回、図解の教科書、オリジナル問題844問、本番形式の模擬試験。">
+<meta property="og:url" content="https://eiichi108.github.io/ccna-master/">
+<meta property="og:image" content="https://eiichi108.github.io/ccna-master/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
 <title>CCNA Master</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
@@ -480,9 +497,11 @@ document.getElementById("srchB").onclick=openSearch;
 const UIK="ccna_master_ui";let UI={th:"auto",fs:0};try{UI=Object.assign(UI,JSON.parse(localStorage.getItem(UIK)||"{}"));}catch(e){}
 function applyUI(){const r=document.documentElement;if(UI.th==="light"||UI.th==="dark")r.dataset.theme=UI.th;else delete r.dataset.theme;if(UI.fs)r.dataset.fs=UI.fs;else delete r.dataset.fs;}
 function openSettings(){const seg=(k,opts)=>`<div class="seg" style="display:flex;margin:6px 0 16px">${opts.map(([v,l])=>`<button data-${k}="${v}" class="${String(UI[k])===String(v)?"on":""}" style="flex:1">${l}</button>`).join("")}</div>`;
-  sheet("表示の設定",`<div class="pgh">テーマ</div>${seg("th",[["auto","自動"],["light","ライト"],["dark","ダーク"]])}<div class="pgh">文字の大きさ（教科書・問題）</div>${seg("fs",[[0,"標準"],[1,"大きめ"],[2,"特大"]])}<p class="sub">「自動」は端末の設定（ライト・ダーク）に合わせます。この端末だけに保存されます。</p>`);
+  sheet("表示の設定",`<div class="pgh">テーマ</div>${seg("th",[["auto","自動"],["light","ライト"],["dark","ダーク"]])}<div class="pgh">文字の大きさ（教科書・問題）</div>${seg("fs",[[0,"標準"],[1,"大きめ"],[2,"特大"]])}<p class="sub">「自動」は端末の設定（ライト・ダーク）に合わせます。この端末だけに保存されます。</p><p class="sub">一度開いたサイトは、電波がないときも教科書・問題を使えます。授業の音声は、一度再生した回だけ保存されます。</p>`);
   $("#shB").querySelectorAll("[data-th],[data-fs]").forEach(b=>b.onclick=()=>{if(b.dataset.th)UI.th=b.dataset.th;else UI.fs=+b.dataset.fs;try{localStorage.setItem(UIK,JSON.stringify(UI));}catch(e){}applyUI();openSettings();});}
 document.getElementById("setB").onclick=openSettings;applyUI();
+/* オフライン用の保存（sw.js）。使えない環境では何もしない */
+if("serviceWorker" in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 /* 授業：PCのキーボードで操作（← 前のセリフ、→ 次のセリフ、スペース 再生・一時停止） */
 let CLSKEY=null;
 document.addEventListener("keydown",e=>{if(view!=="class"||!CLSKEY||e.ctrlKey||e.metaKey||e.altKey)return;
