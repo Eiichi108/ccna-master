@@ -57,7 +57,7 @@
   "id": "P20-10",
   "k": "one",
   "tag": "VLAN",
-  "lv": 2,
+  "lv": 1,
   "page": 5,
   "t": "スイッチ間のポートを switchport mode trunk でトランクに固定しました。さらに、DTP（Dynamic Trunking Protocol）のやり取りを止めて、セキュリティを高めたいと考えています。追加するコマンドはどれですか。",
   "o": ["switchport mode dynamic auto", "switchport nonegotiate", "switchport trunk native vlan 1", "no switchport"],

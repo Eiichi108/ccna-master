@@ -53,8 +53,9 @@ for n, b in sorted(TB.items()):
         warn.append(f"第{n}回: 用語集にない用語 {len(miss)}個（{'、'.join(miss[:6])}{'…' if len(miss) > 6 else ''}）")
 # 本番レベル（lv 2）なのに、図・出力も構成図も、場面の手がかり（機器名・アドレス・IF・コマンド・数値）もない問題
 SCENE = re.compile(r"(R|SW|S|PC|AP|WLC)-?[0-9A-Z]|\d+\.\d+\.\d+\.\d+|[0-9a-f]{1,4}::|(Gi|Fa|G|Se|Eth)\d|\d|VLAN ?\d|[a-z][a-z-]+ [a-z][a-z-]+|0x|<b>|「")
-LV2_OK = set("""P40-19 P49-13 P49-12 P46-20 P50-20 P50-21 P50-23 P50-30 P23-12 P25-07 P39-17 P39-15 P37-14
-P38-08 P40-17 P42-13 P40-18 P44-15 P36-27 P27-08 P28-10 P45-12 P31-21 P48-25 P48-26 P48-20 P41-05 N30-03 N29-04 P17-08 P37-18 P39-09 P44-14 P47-09""".split())  # 目で見て基準を満たすと判断した問題
+LV2_OK = set("""P40-19 P49-13 P49-12 P46-20 P50-20 P50-21 P23-12 P25-07 P39-17 P39-15 P37-14 P38-08 P40-17 P42-13
+P40-18 P44-15 P36-27 P27-08 P28-10 P45-12 P31-21 P48-26 P48-20 P41-05 N30-03 N29-04 P17-08 P37-18
+P39-09 P44-14""".split())  # 目で見て基準を満たすと判断した問題
 for q in (x for x in d if x.get("r") == "Q"):
     if q.get("lv") == 2 and q["id"] not in LV2_OK and not q.get("x") and not q.get("fig") and not SCENE.search(q.get("t", "")):
         warn.append(f"{q['id']}: 本番レベル（lv 2）なのに、図も場面の手がかりもない（lv 1 にするか、場面のある問題文にする）")
