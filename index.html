@@ -518,6 +518,37 @@ document.addEventListener("keydown",e=>{if(view!=="class"||!CLSKEY||e.ctrlKey||e
   if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;if(!$("#sheet").hidden)return;
   if(e.key==="ArrowLeft"){e.preventDefault();CLSKEY.prev();}else if(e.key==="ArrowRight"){e.preventDefault();CLSKEY.fwd();}
   else if(e.key===" "||e.code==="Space"){e.preventDefault();CLSKEY.toggle();}});
+/* 問題：PCのキーボードで操作。十字キーでカーソル（フォーカス）を動かし、Enter で押す。
+   D&D・組み合わせは ↑↓ で項目、←→ でその項目の答え。答えた後は「次の問題へ」にカーソルを移す（KB＝最後の操作がキーボード） */
+let KB=false;addEventListener("pointerdown",()=>KB=false,true);
+const QKV=["play","examq"];
+const qkRoot=()=>{const sv=$("#sv");return sv&&!sv.hidden?sv:app;};
+const qkItems=()=>[...qkRoot().querySelectorAll("button")].filter(b=>!b.disabled&&b.offsetParent!==null&&!b.closest(".qtop,.sptabs"));
+const qkFirst=()=>{const it=qkItems();return it.find(b=>b.matches(".opt,.chp"))||it[0];};
+const qkGo=b=>{if(b){b.focus({preventScroll:true});b.scrollIntoView({block:"nearest"});}};
+document.addEventListener("keydown",e=>{if(!QKV.includes(view)||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;if(!$("#sheet").hidden)return;
+  const K=e.key,arrow=/^Arrow(Up|Down|Left|Right)$/.test(K);if(!arrow&&K!=="Enter")return;
+  KB=true;const it=qkItems(),cur=document.activeElement,i=it.indexOf(cur);
+  if(K==="Enter"){let b=i>=0?cur:null;
+    if(!b)b=["#nq2","#nq","#exnx"].map(s=>$(s)).find(x=>x&&!x.disabled&&x.offsetParent!==null&&qkRoot().contains(x));
+    if(!b)return;e.preventDefault();
+    /* 押した後に画面が描き直されてカーソルが消えたら、同じ種類のボタンの同じ位置（なければ最初の選択肢）へ */
+    const kind=b.dataset.k!==undefined?"[data-k]":b.dataset.s!==undefined?"[data-s]":null,ki=kind?qkItems().filter(x=>x.matches(kind)).indexOf(b):-1;
+    b.click();
+    if(!document.activeElement||document.activeElement===document.body||!document.activeElement.isConnected){const ks=kind?qkItems().filter(x=>x.matches(kind)):[];qkGo(ks.length?ks[Math.min(Math.max(ki,0),ks.length-1)]:kind?qkItems().find(x=>x.matches("#chk,#exn"))||qkFirst():qkFirst());}
+    return;}
+  e.preventDefault();
+  if(i<0){qkGo(qkFirst());return;}
+  /* D&D・組み合わせの答え（.srow の中の .chp）は表のように動く */
+  const row=cur.closest(".srow");
+  if(row&&cur.matches(".chp")&&!row.closest(".fin")){const rows=[...qkRoot().querySelectorAll(".srow")],ri=rows.indexOf(row),cs=[...row.querySelectorAll(".chp")],ci=cs.indexOf(cur);
+    if(K==="ArrowLeft"){qkGo(cs[ci-1]);return;}if(K==="ArrowRight"){qkGo(cs[ci+1]);return;}
+    const nr=rows[ri+(K==="ArrowDown"?1:-1)];
+    if(nr){const ncs=[...nr.querySelectorAll(".chp")];qkGo(ncs[Math.min(ci,ncs.length-1)]);return;}
+    if(K==="ArrowUp"){qkGo(it[it.indexOf(cs[0])-1]);return;}
+    qkGo(it[it.indexOf(cs[cs.length-1])+1]);return;}
+  const d=K==="ArrowDown"||K==="ArrowRight"?1:-1;qkGo(it[i+d]);});
 const goBack=()=>{const p=stack.pop();if(!p)return;[view,arg]=p;render();scrollTo(0,0);};
 backB.onclick=()=>{const P=arg;if(view==="play"&&P&&P.ids&&P.ids.length>1&&P.i<P.ids.length&&(P.i>0||Object.keys(P.res||{}).length)){
   const can=P.cn||P.tab==="one";sheet("中断しますか？",`<p>ここまでの答え（正解・不正解）は記録されています。${can?"あとで同じ入口から「つづきから」再開できます。":"この問題の組み合わせは、あとから再開できません。"}</p><div class="row"><button class="btn pri" id="qsx">中断して戻る</button><button class="btn" id="qsc">続ける</button></div>`);
@@ -804,7 +835,7 @@ function qScreen(q,head,onNext,onAns){
   let res=null,sx=null,sy=0;const qv=$("#qv");
   qv.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;};
   qv.ontouchend=e=>{if(sx===null||res===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(dx<-60&&Math.abs(dx)>Math.abs(dy)*1.5)onNext();};
-  qWidget($("#qb"),q,ok=>{res=ok;if(onAns)onAns(ok);$("#acts").hidden=false;$("#swh").hidden=!("ontouchstart" in window);$("#acts").scrollIntoView({behavior:"smooth",block:"nearest"});});
+  qWidget($("#qb"),q,ok=>{res=ok;if(onAns)onAns(ok);$("#acts").hidden=false;$("#swh").hidden=!("ontouchstart" in window);$("#acts").scrollIntoView({behavior:"smooth",block:"nearest"});if(KB)$("#nq").focus({preventScroll:true});});
   $("#nq").onclick=onNext;
   $("#spb").onclick=()=>openSpread(q,res,onNext);
 }
@@ -837,8 +868,8 @@ ${canMem?`<div style="margin-top:12px"><button class="btn sm" id="mem">${s.m?"�
   const fitH=p=>{if(wideM.matches){spr.style.height="";return;}const sec=spr.children[p];if(sec)spr.style.height=sec.offsetHeight+"px";};
   let cur=0;spr.onscroll=()=>{const p=Math.round(spr.scrollLeft/Math.max(1,spr.clientWidth));if(p!==cur){cur=p;tabs.forEach(b=>b.classList.toggle("on",+b.dataset.p===p));fitH(p);}};
   fitH(0);spr._fit=()=>fitH(cur);
-  $("#bk").onclick=()=>{sv.hidden=true;$("#qv").hidden=false;$("#qw").classList.remove("wide");};
-  $("#nq2").onclick=onNext;scrollTo(0,0);
+  $("#bk").onclick=()=>{sv.hidden=true;$("#qv").hidden=false;$("#qw").classList.remove("wide");if(KB)$("#nq").focus({preventScroll:true});};
+  $("#nq2").onclick=onNext;scrollTo(0,0);if(KB)$("#nq2").focus({preventScroll:true});
 }
 /* ---------- SESSIONS ---------- */
 function dedupe(){}
@@ -982,7 +1013,7 @@ function exWidget(el,q,onAns,last){
   if(q.k==="one"||q.k==="multi"){const need=q.k==="multi"?q.a:[q.a],pick=new Set();
     area.innerHTML=shuffle(q.o.map((_,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${T(q,q.o[k])}</button>`).join("");
     area.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(q.k==="one"){pick.clear();area.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));}
-      if(pick.has(k)){pick.delete(k);b.classList.remove("sel");}else if(pick.size<need.length){pick.add(k);b.classList.add("sel");}nb.disabled=pick.size!==need.length;});
+      if(pick.has(k)){pick.delete(k);b.classList.remove("sel");}else if(pick.size<need.length){pick.add(k);b.classList.add("sel");}nb.disabled=pick.size!==need.length;if(KB&&q.k==="one"&&!nb.disabled)nb.focus();});
     judge=()=>[...pick].every(k=>need.includes(k));
   }else if(q.k==="sel"||q.k==="match"){const rows=q.k==="sel"?q.rows:q.o.map(p=>({l:p[0],a:p[1]})),opts=shuffle(q.k==="sel"?q.opts:q.o.map(p=>p[1])),ch={};
     area.innerHTML=`<p class="sub">それぞれの項目に合うものをタップして選んでください。</p>`+rows.map((r,i)=>`<div class="srow" data-i="${i}"><div class="l">${T(q,r.l)}</div><div class="chips">${opts.map((o,k)=>`<button class="chp" data-k="${k}">${T(q,o)}</button>`).join("")}</div></div>`).join("");
