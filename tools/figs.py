@@ -122,10 +122,17 @@ def _icon(kind, x, y, col):
     raise ValueError(kind)
 
 
-def topo(label, nodes, links, height=170, notes=()):
+def mark(x, y, n, col=RD):
+    """番号の丸（①②…）。構成図の上に置いて、本文や下の説明の番号と対応させる。"""
+    return (f'<circle cx="{x}" cy="{y}" r="9" fill="{col}"/>'
+            f'<text x="{x}" y="{y + 4.2}" text-anchor="middle" style="font:800 12px {F};fill:#fff">{n}</text>')
+
+
+def topo(label, nodes, links, height=170, notes=(), marks=(), steps=()):
     """構成図。nodes = {名前: (種類, x, y, 色, 上の文字, 下の文字)}、links = [(a, b, 線の上の文字, 色)]。
-    種類：router・switch・pc・phone・server・cloud・ap・fw。notes は図の下に出す文。"""
-    out = []
+    種類：router・switch・pc・phone・server・cloud・ap・fw。notes は図の下に出す文。
+    marks = [(x, y, 番号)]：図の上に番号の丸を置く。steps = [(番号, 文)]：図の下に「番号の丸＋文」を並べる。"""
+    out = [mark(x, y, n) for x, y, n in marks]
     for a, b, txt, col, *pp in links:   # pp = (a側のポート名, b側のポート名)：省略できる
         _, x1, y1, *_ = nodes[a]
         _, x2, y2, *_ = nodes[b]
@@ -154,7 +161,12 @@ def topo(label, nodes, links, height=170, notes=()):
     y = height
     for i, s in enumerate(notes):
         out.append(T(180, y + 20 * i, s, 13 if i == 0 else 12, 800 if i == 0 else 600, INK if i == 0 else SUB, "middle"))
-    return svg(height + 20 * len(notes) + (8 if notes else 0), label, "".join(out))
+    y += 20 * len(notes)
+    for i, (n, s) in enumerate(steps):   # 番号の丸と説明を、図の下に1行ずつ
+        out.append(mark(22, y + 22 * i - 4, n))
+        out.append(T(38, y + 22 * i, s, _fit(s, 12.5, 10.5, 312), 700, INK))
+    h = y + 22 * len(steps) + (8 if notes or steps else 0)
+    return svg(h, label, "".join(out))
 
 
 def band(label, title, total, segs, ticks, rows=(), foot=None):
