@@ -305,6 +305,7 @@ details.ldom summary::-webkit-details-marker{display:none}
 .lnk{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 12px 12px}.lnk>b{font-size:13px;color:var(--sub);margin-right:4px}
 .sres h4{margin:14px 0 6px;font-size:14px;color:var(--sub)}.sres button{display:block;width:100%;text-align:left;margin:0 0 6px}
 .lvc{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin:0 6px;white-space:nowrap}.lvc.lv1{background:var(--soft);color:var(--sub)}.lvc.lv2{background:#ffb40033;color:#b07800}
+.tbex{margin:4px 12px 12px}.tbex .h{font-size:12.5px;color:var(--sub);font-weight:700;margin:0 0 4px}.tbcode .ar{color:#ffd36b;font-weight:700}
 .tbcode{margin:0;padding:12px;border-radius:10px;background:#0e1116;color:#e6edf3;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;user-select:text;-webkit-user-select:text}
 .qfig svg{width:100%;max-width:460px;height:auto;display:block;margin:4px auto 0}
 .tbfig{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
@@ -691,7 +692,9 @@ function pageInner(P){if(P.quiz){const Z=P.quiz;return`<div class="tbtx">${Z.svg
   const fig=P.svg||(P.code?`<pre class="tbcode">${esc(P.code)}</pre>`:"");
   if(!P.b&&!P.p)return`<div class="tbfg tbonly">${fig}</div>`;
   const cmd=P.svg&&P.code?`<details class="tbcmd"><summary>図のコマンドを文字で見る・コピー</summary><pre class="tbcode tbcp">${esc(P.code)}</pre><button class="btn sm" data-copy>コピー</button></details>`:"";
-  return`<div class="tbgrid">${fig?`<div class="tbfg">${fig}</div>`:""}<div class="tbtx">${P.b?`<p>${P.b}</p>`:""}${P.p?`<div class="point">${P.p}</div>`:""}${cmd}</div></div>`;}
+  /* 出力の例（ex）：本文の下に、端末風の枠で出す。「←」から右は読み方の印なので色を変える */
+  const ex=(P.ex||[]).map(c=>`<div class="tbex"><div class="h">出力の例</div><pre class="tbcode">${c.split("\n").map(l=>{const k=l.indexOf("←");return k<0?esc(l):esc(l.slice(0,k))+`<span class="ar">${esc(l.slice(k))}</span>`;}).join("\n")}</pre></div>`).join("");
+  return`<div class="tbgrid">${fig?`<div class="tbfg">${fig}</div>`:""}<div class="tbtx">${P.b?`<p>${P.b}</p>`:""}${P.p?`<div class="point">${P.p}</div>`:""}${cmd}</div></div>${ex}`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;const t=b.previousElementSibling.textContent;
   const ng=()=>toast("コピーできませんでした。文字を長押しして選んでください。");try{navigator.clipboard.writeText(t).then(()=>toast("コピーしました"),ng);}catch(_){ng();}});
 function bindQuiz(P,onAns){if(!P.quiz)return;app.querySelectorAll(".tbq button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,Z=P.quiz;app.querySelectorAll(".tbq button").forEach(x=>{const kk=+x.dataset.k;x.classList.toggle("ok",kk===Z.a);x.classList.toggle("ng",kk===k&&k!==Z.a);x.disabled=true;});$("#tbz").innerHTML=`<div class="res ${k===Z.a?"ok":"ng"}">${k===Z.a?MK.ok:MK.ng}${k===Z.a?"正解！":"不正解"}</div><p>${Z.e}</p>`;if(onAns)onAns();});}
