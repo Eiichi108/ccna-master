@@ -52,7 +52,8 @@
      ["Gig 0", "<g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" rx=\"10\" fill=\"var(--card)\" stroke=\"#ffb400\" stroke-width=\"3\"/><text y=\"7\" text-anchor=\"middle\" style=\"font:800 20px Figtree,'Hiragino Sans',sans-serif;fill:#ffb400\">C</text></g>"]
     ],
     "a": 1,
-    "e": "相手（R1）の側のポートは <b>Port ID</b> の列なので、<b>Gig 0/0/0</b> です。Gig 0/1 は SW1 の側のポートです。"
+    "e": "相手（R1）の側のポートは <b>Port ID</b> の列なので、<b>Gig 0/0/0</b> です。Gig 0/1 は SW1 の側のポートです。",
+    "ref": 1
    }
   },
   {

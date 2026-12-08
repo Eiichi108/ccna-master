@@ -34,7 +34,8 @@
      ["どの行にも合わない", "<g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" rx=\"10\" fill=\"var(--card)\" stroke=\"#ffb400\" stroke-width=\"3\"/><text y=\"7\" text-anchor=\"middle\" style=\"font:800 20px Figtree,'Hiragino Sans',sans-serif;fill:#ffb400\">C</text></g>"]
     ],
     "a": 0,
-    "e": "10.1.2.77 は1行目の 10.1.2.0/24 に入るので、<b>拒否</b>されます。2行目には進みません。"
+    "e": "10.1.2.77 は1行目の 10.1.2.0/24 に入るので、<b>拒否</b>されます。2行目には進みません。",
+    "ref": 1
    }
   },
   {

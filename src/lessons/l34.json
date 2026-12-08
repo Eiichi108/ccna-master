@@ -81,7 +81,8 @@
      ["ネイティブVLANが 30 になっている", "<g><rect x=\"-20\" y=\"-20\" width=\"40\" height=\"40\" rx=\"10\" fill=\"var(--card)\" stroke=\"#ffb400\" stroke-width=\"3\"/><text y=\"7\" text-anchor=\"middle\" style=\"font:800 20px Figtree,'Hiragino Sans',sans-serif;fill:#ffb400\">C</text></g>"]
     ],
     "a": 1,
-    "e": "allowed on trunk には 30 があるのに、<b>allowed and active</b> にないので、SW1 に VLAN 30 がありません。vlan 30 で作れば通ります。"
+    "e": "allowed on trunk には 30 があるのに、<b>allowed and active</b> にないので、SW1 に VLAN 30 がありません。vlan 30 で作れば通ります。",
+    "ref": 1
    }
   },
   {

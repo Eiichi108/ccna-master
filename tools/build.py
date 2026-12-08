@@ -41,6 +41,18 @@ def fit_svg(svg):
 PMAP, XSTART = {}, {}   # PMAP[n][元の番号] = 新しい番号、XSTART[n] = 「もっとくわしく」の始まりの番号
 for n in TB:
     pg = TB[n]["pages"]
+    # 「上の出力で」のように前のページを指す確認の問題（quiz.ref＝何ページ前か）には、そのページの図と見出しを写す。
+    # 図（svg）には答えの書き込みがあることが多いので、出力の文字（code）があればそちらだけを写す
+    for i, p in enumerate(pg):
+        z = p.get("quiz")
+        if z and z.get("ref"):
+            r = pg[i - z.pop("ref")]
+            assert "quiz" not in r, f"第{n}回 {i + 1}ページ: ref の先が確認の問題になっている"
+            z["rt"] = r["t"]
+            if r.get("code"):
+                z["code"] = r["code"]
+            elif r.get("svg"):
+                z["svg"] = r["svg"]
     s = max((i for i, p in enumerate(pg) if "quiz" not in p and "まとめ" in p.get("t", "")), default=len(pg) - 1)
     tail, xs = pg[s + 1:], extra_pages.EXTRA.get(n, [])
     TB[n]["pages"] = pg[:s] + tail + xs + [pg[s]]
@@ -51,6 +63,8 @@ for n in TB:
     for p in TB[n]["pages"]:
         if p.get("svg"):
             p["svg"] = fit_svg(p["svg"])
+        if p.get("quiz", {}).get("svg"):
+            p["quiz"]["svg"] = fit_svg(p["quiz"]["svg"])
 
 # ---- 問題 ----
 qs, qn = [], {}   # qn：問題ID → 回（ファイルの番号。IDの番号は旧50回のもので、回とは一致しない）
