@@ -518,6 +518,14 @@ document.addEventListener("keydown",e=>{if(view!=="class"||!CLSKEY||e.ctrlKey||e
   if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;if(!$("#sheet").hidden)return;
   if(e.key==="ArrowLeft"){e.preventDefault();CLSKEY.prev();}else if(e.key==="ArrowRight"){e.preventDefault();CLSKEY.fwd();}
   else if(e.key===" "||e.code==="Space"){e.preventDefault();CLSKEY.toggle();}});
+/* 教科書・図解カード：← → でページ送り。小テストのページでは ↑↓ で選択肢、Enter で答える（最後のページで → を押しても問題へは進まない） */
+let BOOKKEY=null;
+document.addEventListener("keydown",e=>{if((view!=="book"&&view!=="lesson")||!BOOKKEY||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  if(e.target.closest&&e.target.closest("input,textarea,select,[contenteditable]"))return;if(!$("#sheet").hidden)return;
+  const K=e.key;
+  if(K==="ArrowLeft"||K==="ArrowRight"){e.preventDefault();BOOKKEY(K==="ArrowRight"?1:-1);return;}
+  if(K==="ArrowUp"||K==="ArrowDown"){const qs=[...app.querySelectorAll(".tbq button:not(:disabled)")];if(!qs.length)return;e.preventDefault();
+    const i=qs.indexOf(document.activeElement);qkGo(qs[i<0?0:Math.max(0,Math.min(qs.length-1,i+(K==="ArrowDown"?1:-1)))]);}});
 /* 問題：PCのキーボードで操作。十字キーでカーソル（フォーカス）を動かし、Enter で押す。
    D&D・組み合わせは ↑↓ で項目、←→ でその項目の答え。答えた後は「次の問題へ」にカーソルを移す（KB＝最後の操作がキーボード） */
 let KB=false;addEventListener("pointerdown",()=>KB=false,true);
@@ -663,7 +671,7 @@ ${nx?`<div style="margin-top:16px"><button class="btn sm" id="lnx">次の駅へ�
 <div class="dots" style="--c:${D.c}">${Array.from({length:n},(_,k)=>`<button aria-label="${k+1}枚目" class="${k===i?"on":""}" data-k="${k}"></button>`).join("")}</div>
 <div class="decknav"><button class="btn" id="pv" ${i===0?"disabled":""}>‹ 前のカード</button><button class="btn pri" id="nx" ${i===n-1?"disabled":""}>次のカード ›</button></div>`;
     const c=app.querySelector(".lcard");wrapTables(c);linkTerms(c);
-    const mv=d=>{const j=i+d;if(j<0||j>=n)return;i=j;arg.i=i;draw(d);scrollTo(0,0);};
+    const mv=d=>{const j=i+d;if(j<0||j>=n)return;i=j;arg.i=i;draw(d);scrollTo(0,0);};BOOKKEY=mv;
     $("#pv").onclick=()=>mv(-1);$("#nx").onclick=()=>mv(1);
     app.querySelectorAll(".dots button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const d=k>i?1:-1;i=k;arg.i=i;draw(d);});
     let sx=null,sy=0;const dk=app.querySelector(".deck");
@@ -756,7 +764,7 @@ function vBook(){
 <div class="decknav"><button class="btn" id="pv" ${i===0?"disabled":""}>‹ 前のページ</button><button class="btn pri" id="nx">${i===n-1?"この回の問題で確かめる":"次のページ ›"}</button></div>${i===n-1?nextBtn(B.n):""}</div>`;
     if(matchMedia("(prefers-reduced-motion: reduce)").matches)app.querySelectorAll(".mv").forEach(e=>e.remove());
     linkTerms($("#tbp .tbtx")||$("#tbp"));bindLinks($("#tbp"));
-    const mv=d=>{const j=i+d;if(j<0||j>=n)return;i=j;arg.i=i;draw(d);scrollTo(0,0);};
+    const mv=d=>{const j=i+d;if(j<0||j>=n)return;i=j;arg.i=i;draw(d);scrollTo(0,0);};BOOKKEY=mv;
     $("#pv").onclick=()=>mv(-1);$("#nx").onclick=()=>{if(i===n-1){lessonQuiz(B.n);return;}mv(1);};bindNext();S.lastb={k:"b",n:B.n,i};S.bk=Object.assign({},S.bk,{[B.n]:i});save();const top1=$("#tbtop");if(top1)top1.onclick=()=>{i=0;arg.i=0;draw(-1);scrollTo(0,0);};
     app.querySelectorAll(".dots button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const d=k>i?1:-1;i=k;arg.i=i;draw(d);});
     swipeNav($("#tbp"),mv);
