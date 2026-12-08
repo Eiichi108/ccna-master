@@ -40,6 +40,9 @@ for n, b in sorted(TB.items()):
             warn.append(f"第{n}回 {i + 1}ページ: 見出し（t）がない")
         if not (p.get("svg") or p.get("code")):
             warn.append(f"第{n}回 {i + 1}ページ: 図（svg か code）がない")
+        nb = len(re.sub(r"<[^>]+>", "", p.get("b", "")))
+        if nb > 300:   # 長い本文は読まれない。要点は本文、手順は steps、補足は more へ（DESIGN.md 6章）
+            warn.append(f"第{n}回 {i + 1}ページ: 本文（b）が {nb}字（150字くらいにして、補足は more へ）")
         if "undefined" in json.dumps(p, ensure_ascii=False):
             warn.append(f"第{n}回 {i + 1}ページ: 「undefined」という文字がある")
         m = re.search(r'viewBox="([\d.\-]+) [\d.\-]+ ([\d.]+) ', p.get("svg", ""))

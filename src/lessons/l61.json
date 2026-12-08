@@ -62,8 +62,11 @@
   {
    "t": "ルーターでのDNSの設定",
    "svg": "<svg class=\"tbfig\" viewBox=\"0 0 360 164.0\" role=\"img\" aria-label=\"ルーターのDNS\"><rect x=\"10\" y=\"10\" width=\"340\" height=\"144\" rx=\"10\" fill=\"#1d2330\"/><circle cx=\"24\" cy=\"23\" r=\"4\" fill=\"#ff5f57\"/><circle cx=\"38\" cy=\"23\" r=\"4\" fill=\"#febc2e\"/><circle cx=\"52\" cy=\"23\" r=\"4\" fill=\"#28c840\"/><text x=\"22\" y=\"52\" text-anchor=\"start\" xml:space=\"preserve\" style=\"font:700 10.5px ui-monospace,Menlo,monospace;fill:#00a05a;white-space:pre\">R1(config)# ip domain-lookup</text><text x=\"22\" y=\"74\" text-anchor=\"start\" xml:space=\"preserve\" style=\"font:700 10.5px ui-monospace,Menlo,monospace;fill:#00a05a;white-space:pre\">R1(config)# ip name-server 8.8.8.8</text><text x=\"22\" y=\"96\" text-anchor=\"start\" xml:space=\"preserve\" style=\"font:700 10.5px ui-monospace,Menlo,monospace;fill:#0a5cff;white-space:pre\">R1(config)# ip domain-name example.local</text><text x=\"22\" y=\"118\" text-anchor=\"start\" xml:space=\"preserve\" style=\"font:700 10.5px ui-monospace,Menlo,monospace;fill:#3d4450;white-space:pre\">! stop typo lookups</text><text x=\"22\" y=\"140\" text-anchor=\"start\" xml:space=\"preserve\" style=\"font:700 10.5px ui-monospace,Menlo,monospace;fill:#ffb400;white-space:pre\">R1(config)# no ip domain-lookup</text></svg>",
-   "b": "Ciscoルーター自身にも名前を引かせることができます。<b>ip name-server</b> で DNSサーバーを指定し、<b>ip domain-lookup</b>（初期値で有効）で名前解決を使います。逆に、コマンドを打ちまちがえたとき、ルーターがそれを名前だと思って長く待たされることがあります。それを防ぐのが <b>no ip domain-lookup</b> です。PCで <b>nslookup 名前</b> と打つと、名前が引けるかを確かめられます。上の <b>Server:</b> と <b>Address:</b> の行は、問い合わせたDNSサーバーです。下の <b>Addresses:</b> の行が、返ってきた答えのアドレスです。IPv6とIPv4の両方が返ることもあります。",
-   "ex": ["C:\\> nslookup www.example.org\nServer:  dns.office.example  ← 問い合わせたDNSサーバー\nAddress:  10.1.1.5\nNon-authoritative answer:\nName:    www.example.org\nAddresses:  2001:db8:99::7  ← 返ってきた答え（IPv6）\n          198.51.100.70     ← 返ってきた答え（IPv4）"]
+   "b": "Ciscoルーター自身にも、名前を引かせることができます。",
+   "ex": ["C:\\> nslookup www.example.org\nServer:  dns.office.example  ← 問い合わせたDNSサーバー\nAddress:  10.1.1.5\nNon-authoritative answer:\nName:    www.example.org\nAddresses:  2001:db8:99::7  ← 返ってきた答え（IPv6）\n          198.51.100.70     ← 返ってきた答え（IPv4）"],
+   "steps": ["<b>ip name-server</b> … 問い合わせる DNS サーバーを指定", "<b>ip domain-lookup</b> … 名前解決を使う（初期値で有効）", "<b>no ip domain-lookup</b> … 打ちまちがいを名前と思って長く待たされるのを防ぐ"],
+   "more": "PCで <b>nslookup 名前</b> と打つと、名前が引けるかを確かめられます。上の <b>Server:</b> と <b>Address:</b> の行は、問い合わせたDNSサーバーです。下の <b>Addresses:</b> の行が、返ってきた答えのアドレスです。IPv6とIPv4の両方が返ることもあります。",
+   "bf": 1
   },
   {
    "t": "確認の問題 3",

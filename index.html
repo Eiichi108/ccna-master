@@ -700,7 +700,9 @@ function pageInner(P){if(P.quiz){const Z=P.quiz;return`<div class="tbtx">${Z.svg
   const more=P.more?`<details class="tbmore"><summary>くわしく</summary><p>${P.more}</p>${ex}</details>`:ex;
   /* 手順（steps）：図の①②…と対応する短い説明。図の中だとスマホで文字が小さくなるので、本文の上に箇条書きで出す */
   const st=P.steps?`<ol class="tbst">${P.steps.map((s,i)=>`<li><i>${i+1}</i><span>${s}</span></li>`).join("")}</ol>`:"";
-  return`<div class="tbgrid">${fig?`<div class="tbfg">${fig}</div>`:""}<div class="tbtx">${st}${P.b?`<p>${P.b}</p>`:""}${P.p?`<div class="point">${P.p}</div>`:""}${cmd}</div></div>${more}`;}
+  /* bf：本文が前置き（「次の3つです」など）のページは、本文を箇条書きより先に出す */
+  const bp=P.b?`<p>${P.b}</p>`:"";
+  return`<div class="tbgrid">${fig?`<div class="tbfg">${fig}</div>`:""}<div class="tbtx">${P.bf?bp+st:st+bp}${P.p?`<div class="point">${P.p}</div>`:""}${cmd}</div></div>${more}`;}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-copy]");if(!b)return;const t=b.previousElementSibling.textContent;
   const ng=()=>toast("コピーできませんでした。文字を長押しして選んでください。");try{navigator.clipboard.writeText(t).then(()=>toast("コピーしました"),ng);}catch(_){ng();}});
 function bindQuiz(P,onAns){if(!P.quiz)return;app.querySelectorAll(".tbq button").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,Z=P.quiz;app.querySelectorAll(".tbq button").forEach(x=>{const kk=+x.dataset.k;x.classList.toggle("ok",kk===Z.a);x.classList.toggle("ng",kk===k&&k!==Z.a);x.disabled=true;});$("#tbz").innerHTML=`<div class="res ${k===Z.a?"ok":"ng"}">${k===Z.a?MK.ok:MK.ng}${k===Z.a?"正解！":"不正解"}</div><p>${Z.e}</p>`;if(onAns)onAns();});}
