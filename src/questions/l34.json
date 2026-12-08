@@ -119,5 +119,20 @@
   "a": 1,
   "e": "VLAN 30 は「allowed on trunk」には入っていますが、「<b>allowed and active</b>」に入っていません。許可はされていても、SW1 に VLAN 30 が<b>作られていない（active でない）</b>ためです。",
   "m": "allowedにあってactiveにない→VLANがない"
+ },
+ {
+  "id": "P20-06",
+  "k": "one",
+  "tag": "VLAN",
+  "lv": 2,
+  "page": 8,
+  "t": "図を参照してください。SW1とSW2はGi0/1どうしのトランクでつながっています。VLAN 10とVLAN 20のPCはスイッチをまたいで通信できますが、新しく作ったVLAN 30のPCどうしは通信できません。原因として正しいものはどれですか。",
+  "x": "SW1# show interfaces trunk\nPort   Mode  Encapsulation  Status    Native vlan\nGi0/1  on    802.1q         trunking  1\n\nPort   Vlans allowed on trunk\nGi0/1  10,20\n\nPort   Vlans allowed and active in management domain\nGi0/1  10,20",
+  "rd": "①Status は trunking でトランクは成立<br>②Vlans allowed on trunk の行を見る<br>③30 が許可リストに入っていない",
+  "rg": "vlan",
+  "o": ["ネイティブVLANが一致していない", "Gi0/1 がアクセスポートになっている", "VLAN 30 がトランクで許可されていない", "DTPが無効になっている"],
+  "a": 2,
+  "e": "トランクは成立していますが、<b>許可VLANのリスト</b>が 10,20 だけです。<b>許可リストにないVLANはトランクを通れない</b>ため、VLAN 30 のフレームが相手のスイッチに届きません。",
+  "m": "許可リストにないVLANはトランクを通れない"
  }
 ]

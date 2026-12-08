@@ -9,7 +9,7 @@
   "a": [0, 1],
   "e": "vtyラインで<b>transport input ssh</b>を設定するとSSHだけを受け付けます。<b>service password-encryption</b>は設定ファイル内の平文パスワードをすべてtype 7で隠します。",
   "m": "SSHだけ＝transport input ssh",
-  "page": 5
+  "page": 7
  },
  {
   "id": "P41-01",
@@ -52,7 +52,7 @@
   ],
   "e": "banner motd は警告文、<b>privilege 15</b> は0〜15のうち最高の権限です。service password-encryption は隠すだけで元に戻せるため、特権EXECには<b>enable secret</b>を使います。",
   "m": "警告motd・権限15が最高・secretはハッシュ",
-  "page": 5
+  "page": 7
  },
  {
   "id": "P41-05",
@@ -63,7 +63,7 @@
   "o": ["enable", "configure terminal", "enable secret Kn0t#2026", "line vty 0 4", "transport input ssh"],
   "e": "まず<b>enable</b>で特権EXEC、<b>configure terminal</b>でグローバル設定モードに入り、パスワードを設定してから<b>line vty 0 4</b>でラインの設定モードに移ります。transport input ssh はラインの設定モードで入力します。",
   "m": "enable→conf t→secret→line→ssh",
-  "page": 2
+  "page": 7
  },
  {
   "id": "P41-06",
@@ -82,7 +82,7 @@
   "k": "one",
   "tag": "セキュリティ",
   "lv": 1,
-  "page": 5,
+  "page": 7,
   "t": "コンソールの line console 0 に password C0ns! を設定しましたが、ケーブルをつなぐと、パスワードを聞かれずにログインできてしまいます。足りないコマンドはどれですか。",
   "o": ["enable secret", "service password-encryption", "transport input none", "login"],
   "a": 3,
@@ -157,7 +157,7 @@
   "k": "one",
   "tag": "セキュリティ",
   "lv": 2,
-  "page": 7,
+  "page": 4,
   "t": "特権EXECモードのパスワードを、type 9（scrypt）のハッシュで保存したいと考えています。正しいコマンドはどれですか。",
   "o": ["enable secret 5 Str0ng#Pw", "enable algorithm-type scrypt secret Str0ng#Pw", "enable password 9 Str0ng#Pw", "service password-encryption"],
   "a": 1,

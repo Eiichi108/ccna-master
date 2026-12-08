@@ -97,11 +97,11 @@
   "k": "one",
   "tag": "スイッチング",
   "lv": 2,
-  "t": "L3スイッチどうしを、IPアドレスを持つL3のEtherChannelでつなぎたいと考えています。正しい設定方法はどれですか。",
-  "o": ["物理ポートだけにIPアドレスを付け、Port-channelはswitchportのままにする", "Port-channelにswitchport mode trunkを設定し、物理ポートにIPアドレスを付ける", "channel-group 1 mode onを設定すれば、IPアドレスは自動で割り当てられる", "物理ポートとPort-channelの両方でno switchportを設定し、Port-channelにIPアドレスを付ける"],
-  "a": 3,
-  "e": "L3のEtherChannelでは、<b>物理ポートとPort-channelの両方でno switchport</b>にし、IPアドレスは<b>Port-channel</b>に付けます。あとから追加するポートも同じ設定にします。",
-  "m": "L3の束＝no switchport＋IPはPo側",
+  "t": "スイッチどうしを、VLAN 10とVLAN 20を運ぶL2のEtherChannelでつなぎたいと考えています。正しい設定方法はどれですか。",
+  "o": ["物理ポートにIPアドレスを付け、Port-channelはswitchportのままにする", "物理ポートとPort-channelの両方でno switchportを設定し、Port-channelにIPアドレスを付ける", "Port-channelにswitchport mode trunkを設定し、VLAN 10とVLAN 20を通す", "channel-group 1 mode onを設定すれば、IPアドレスは自動で割り当てられる"],
+  "a": 2,
+  "e": "<b>L2のEtherChannel</b>では、Port-channelはL2の論理インターフェースなので、<b>switchport mode trunk</b>でVLANを運びます。IPアドレスを付けてno switchportにするのは、L3のEtherChannelのやり方です。",
+  "m": "L2の束はトランク設定、IPは付けない",
   "page": 7
  },
  {

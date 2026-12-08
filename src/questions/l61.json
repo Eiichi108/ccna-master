@@ -1,17 +1,5 @@
 [
  {
-  "id": "P16-05",
-  "k": "multi",
-  "tag": "IPv6",
-  "lv": 1,
-  "page": 5,
-  "t": "IPv6のアドレス設定や名前解決について、正しい説明はどれですか。2つ選んでください。",
-  "o": ["ルーターのインターフェースで ipv6 address autoconfig を使うと、SLAACでアドレスを設定する", "NA（近隣広告）は、端末がルーターを探すために送る", "ステートフルDHCPv6では、サーバーは誰にどのアドレスを配ったかを管理しない", "DNSで名前からIPv6アドレスを引くには、AAAAレコードを使う", "NSは、常にFF02::1の全ノード宛てに送られる"],
-  "a": [0, 3],
-  "e": "<b>ipv6 address autoconfig</b> はSLAACでアドレスを作り、IPv6の名前解決には<b>AAAA（クアッドA）レコード</b>を使います。ルーターを探すのはRS、配ったアドレスを管理するのはステートフルDHCPv6、NSの宛先は要請ノードマルチキャストです。",
-  "m": "autoconfig＝SLAAC、IPv6の名前＝AAAA"
- },
- {
   "id": "P36-10",
   "k": "one",
   "tag": "プロトコル",
@@ -52,7 +40,7 @@
   "k": "one",
   "tag": "DHCP",
   "lv": 2,
-  "page": 5,
+  "page": 7,
   "t": "図を参照してください。PCで実行した結果について、正しい説明はどれですか。",
   "x": "C:\\> nslookup www.example.com\nServer:  dns1.corp.example\nAddress:  10.0.0.53\n\nNon-authoritative answer:\nName:    www.example.com\nAddresses:  2001:db8:80::10\n          203.0.113.10",
   "rd": "①上の Server・Address は問い合わせたDNSサーバー<br>②下の Addresses が答え<br>③IPv6とIPv4が1つずつある",

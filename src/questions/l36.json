@@ -92,7 +92,7 @@
   "k": "one",
   "tag": "管理",
   "lv": 1,
-  "page": 6,
+  "page": 8,
   "t": "管理者がコンソールでログインしたまま席を離れることが多いため、10分間操作がなければ自動でログアウトさせたいと考えています。line con 0 で設定するコマンドはどれですか。",
   "o": ["transport input ssh", "login local", "exec-timeout 10 0", "banner motd #Bye#"],
   "a": 2,
