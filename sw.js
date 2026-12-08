@@ -14,7 +14,9 @@ self.addEventListener("activate", e => {
 async function networkFirst(req) {
   const c = await caches.open(CACHE);
   try {
-    const r = await fetch(req);
+    // ブラウザの保存（GitHub は最大10分）を使わず、毎回サーバーに新しいかを確かめる。
+    // 古いアプリの画面と新しい data.json が組み合わさって、表示がずれるのを防ぐ
+    const r = await fetch(req.mode === "navigate" ? req.url : req, { cache: "no-cache" });
     if (r && r.ok) c.put(req.mode === "navigate" ? "index.html" : req.url.split("?")[0], r.clone());
     return r;
   } catch (err) {

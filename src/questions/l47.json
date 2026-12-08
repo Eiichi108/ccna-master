@@ -162,7 +162,7 @@
   "x": "R1# traceroute 172.16.9.9\n  1 10.0.12.2  1 msec 1 msec 1 msec\n  2 10.0.23.2  2 msec 2 msec 2 msec\n  3 172.16.9.9 3 msec 3 msec 3 msec",
   "o": ["TTL が0になったことを知らせる ICMP の Time Exceeded", "宛先からの ICMP Echo Reply", "宛先に届かないことを知らせる ICMP Destination Unreachable", "ARP の応答"],
   "a": 0,
-  "e": "traceroute は <b>TTL を1、2…と増やして</b>送り、TTL が0になったルーターが返す <b>Time Exceeded（時間切れ）</b>で途中のルーターを知ります。Echo Reply は宛先までの到着、Unreachable は届かないときの知らせで、ARP は同じネットワークの中のMACを調べるものです。",
+  "e": "traceroute は TTL を 1、2…と増やして送ります。TTL が 0 になったルーターは、パケットを捨てて<b>自分のアドレスを付けた「時間切れ」（ICMP の Time Exceeded）</b>を返すので、2行目の 10.0.23.2 は2台目のルーターだとわかります。宛先まで届いたときだけは、宛先から <b>Echo Reply</b> が返ります。",
   "m": "途中のルーターはTTL切れの知らせで分かる"
  }
 ]
